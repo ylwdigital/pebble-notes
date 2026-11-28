@@ -393,9 +393,20 @@ sealed class StickyNote : Window
         for (; size > MinFont; size -= 1)
         {
             var formatted = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, size, Brushes.Black, dip) { MaxTextWidth = width };
-            if (formatted.Height <= height) break;
+            // A word wider than the line doesn't fit either: this measure keeps it whole, sticking out
+            // sideways, but the text box breaks it letter by letter onto more lines
+            if (formatted.Height <= height && formatted.Width <= width) break;
         }
         if (_text.FontSize != size) _text.FontSize = size;
+
+        // Then the text box's own word-wrapping has the final say: smaller until nothing has to scroll
+        if (!_text.IsLoaded) return;
+        _text.UpdateLayout();
+        while (_text.FontSize > MinFont && _text.ExtentHeight > _text.ViewportHeight + 0.5)
+        {
+            _text.FontSize -= 1;
+            _text.UpdateLayout();
+        }
     }
 
     // ---- colour: a row of paper colours under the note while it's being written on ------------

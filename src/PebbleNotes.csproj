@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PebbleNotes</AssemblyName>
+    <RootNamespace>PebbleNotes</RootNamespace>
+    <Product>Pebble Notes</Product>
+    <Description>Sticky notes that live on your Windows desktop.</Description>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\assets\pebble.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>
